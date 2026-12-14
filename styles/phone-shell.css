@@ -1,5 +1,15 @@
 /* ── Phone shell ── */
-
+/* iOS 全屏适配 */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) and (orientation: portrait) {
+    html, body, .app-root {
+      height: 100lvh !important;
+    }
+    html:root {
+      --phone-screen-height: 100lvh !important;
+    }
+  }
+}
 .phone-shell-wrap {
   --phone-total-width: calc(var(--phone-screen-width) + (2 * (var(--phone-frame-size) + var(--phone-case-padding) + var(--phone-case-border-size))));
   display: grid;
